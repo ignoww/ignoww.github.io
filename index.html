@@ -2,214 +2,335 @@
 layout: home
 author_profile: true
 ---
+
 <style>
-.shadow {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+:root {
+  --pub-accent: #0b5fff;
+  --pub-award:  #b45309;
+  --pub-ink:    #1a1a1a;
+  --pub-muted:  #6b7280;
+  --pub-rule:   #e5e7eb;
+}
+
+/* 본문 단락 / 리스트 */
+.page__content > p,
+.page__content > ul { font-size: 0.9rem; line-height: 1.65; }
+
+/* 섹션 제목 */
+.page__content h2 {
+  font-size: 1.25rem;
+  margin: 2.4rem 0 0.7rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--pub-rule);
+}
+
+.pub-year {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--pub-muted);
+  margin: 2rem 0 0.9rem;
+}
+
+.pub {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  margin-bottom: 1.7rem;
+}
+
+.pub-thumb { flex: 0 0 180px; }
+.pub-thumb img,
+.pub-thumb video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.10), 0 8px 20px rgba(0,0,0,.07);
+}
+
+.pub-body { flex: 1; min-width: 0; }
+
+.pub-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--pub-ink);
+  margin: 0 0 0.3rem;
+}
+
+.pub-venue {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--pub-accent);
+  margin: 0 0 0.2rem;
+}
+.pub-venue .award { color: var(--pub-award); }
+
+.pub-authors {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--pub-muted);
+  margin: 0 0 0.4rem;
+}
+.pub-authors .me { color: var(--pub-ink); font-weight: 600; }
+
+.pub-links { font-size: 0.8rem; }
+.pub-links a {
+  color: var(--pub-muted);
+  text-decoration: none;
+  margin-right: 0.7rem;
+  border-bottom: 1px solid transparent;
+}
+.pub-links a:hover {
+  color: var(--pub-accent);
+  border-bottom-color: var(--pub-accent);
+}
+
+.pub-note {
+  font-size: 0.78rem;
+  color: var(--pub-muted);
+  margin-top: 1.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--pub-rule);
+}
+
+/* News (쓰실 거면 아래 주석 해제) */
+.news { list-style: none; padding: 0; margin: 0; }
+.news li {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--pub-ink);
+  padding-left: 5.2rem;
+  text-indent: -5.2rem;
+  margin-bottom: 0.35rem;
+}
+.news .date {
+  display: inline-block;
+  width: 5.2rem;
+  text-indent: 0;
+  color: var(--pub-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .pub { flex-direction: column; gap: 0.7rem; }
+  .pub-thumb { flex: 0 0 auto; width: 100%; max-width: 340px; }
+  .news li { padding-left: 0; text-indent: 0; }
+  .news .date { display: block; width: auto; }
 }
 </style>
 
-<h2>Introduce</h2>
-<p style="font-size: 13px;">
-I am a fifth-year MS/Ph.D student in electrical and computer engineering (ECE) at Seoul National University (SNU), advised by Prof. <a href="https://icl.snu.ac.kr/pi">Se Young Chun</a>.
-I earned my B.S degree in electrical and computer engineering (ECE) from Seoul National University (SNU).
+<h2>About</h2>
+<p>
+I am a fifth-year MS/PhD student in electrical and computer engineering (ECE) at
+Seoul National University (SNU), advised by Prof.
+<a href="https://icl.snu.ac.kr/pi">Se Young Chun</a>.
+I earned my B.S. degree in electrical and computer engineering (ECE) from
+Seoul National University (SNU).
 </p>
 
 <h2>Research Interests</h2>
-<p style="font-size: 13px;">My research interests lie in \textbf{efficient generative AI}: making generative models resource-, computation-, and parameter-efficient across every stage of development and deployment, and validating these efficiency claims on real, constrained hardware rather than relying on algorithmic metrics alone. While I am interested in both Natural Language Processing (NLP) and Computer Vision (CV), my current focus is on generative vision models, particularly diffusion-based image and video generation. Specifically, my research explores, but is not limited to, the following areas:</p>
-<ul style="margin: 0; font-size: 13px; line-height: 1.5;">
+<p>
+My research interests lie in <b>efficient generative AI</b>: making generative
+models resource-, computation-, and parameter-efficient across every stage of
+development and deployment, and validating these efficiency claims on real,
+constrained hardware rather than relying on algorithmic metrics alone. While I am
+interested in both Natural Language Processing (NLP) and Computer Vision (CV), my
+current focus is on generative vision models, particularly diffusion-based image
+and video generation. Specifically, my research explores, but is not limited to,
+the following areas:
+</p>
+<ul>
   <li>Efficient Deep Learning</li>
   <li>Hardware-aware Model Compression</li>
   <li>On-device Learning and Adaptation</li>
 </ul>
 
-<h2>Researches</h2>
-<div style="font-size: 23px;">
-  <b>2026</b>
-</div>
-<div style="display: flex; align-items: center; margin-bottom: 20px;">
-  <div style="flex: 0 0 25%; padding: 10px;">
-    <img src="assets/RALU.png" class="shadow" alt="CVPR26 Thumbnail" style="width: 100%; height: auto; border-radius: 8px;">
+<!--
+<h2>News</h2>
+<ul class="news">
+  <li><span class="date">2026.12</span> 내용</li>
+  <li><span class="date">2026.06</span> 내용</li>
+</ul>
+-->
+
+<h2>Publications</h2>
+
+<div class="pub-year">2026</div>
+
+<div class="pub">
+  <div class="pub-thumb">
+    <img src="{{ '/assets/RALU.png' | relative_url }}" alt="RALU" loading="lazy">
   </div>
-  <div style="flex: 1; padding: 10px;">
-    <p style="font-size: 13px; line-height: 1.4; margin: 0;">
-      Training-free Mixed-Resolution Latent Upsampling for Spatially Accelerated Diffusion Transformers
-<!--       [<a href="https://openaccess.thecvf.com/content/ICCV2023/html/Lee_Efficient_Unified_Demosaicing_for_Bayer_and_Non-Bayer_Patterned_Image_Sensors_ICCV_2023_paper.html">paper</a>]  -->
-      <span style="color: #1E90FF;">[<a href="https://arxiv.org/abs/2507.08422" style="color: #1E90FF;">arXiv</a>]</span>
-<!--       [<a href="https://arxiv.org/abs/2507.08422">arXiv</a>]  -->
-      <span style="color: #1E90FF;">[<a href="https://ignoww.github.io/RALU_project"style="color: #1E90FF;">project</a>]</span>
-      <span style="color: #1E90FF;">[<a href="https://github.com/ignoww/RALU" style="color: #1E90FF;">code</a>]</span>
+  <div class="pub-body">
+    <p class="pub-title">
+      Training-free Mixed-Resolution Latent Upsampling for Spatially Accelerated
+      Diffusion Transformers
     </p>
-    <p style="font-size: 13px; line-height: 1.4; margin: 0; font-style: italic;">
-      <b style="color: blue;">CVPR 2026 (Highlight)</b>
+    <p class="pub-venue">
+      CVPR 2026 <span class="award">(Highlight)</span>
     </p>
-    <p style="font-size: 13px; line-height: 1.4; margin: 0;">
-      <b>Wongi Jeong*</b>, Kyungryeol Lee*, Hoigi Seo, Se Young Chun (*co-first)
+    <p class="pub-authors">
+      <span class="me">Wongi Jeong*</span>, Kyungryeol Lee*, Hoigi Seo, Se Young Chun
+    </p>
+    <p class="pub-links">
+      <a href="https://arxiv.org/abs/2507.08422">arXiv</a>
+      <a href="https://ignoww.github.io/RALU_project">project</a>
+      <a href="https://github.com/ignoww/RALU">code</a>
     </p>
   </div>
 </div>
 
-<div style="display: flex; align-items: center; margin-bottom: 20px;">
-  <div style="flex: 0 0 25%; padding: 10px;">
-    <video src="assets/mammoth.mp4"
-           class="shadow"
-           style="width: 100%; height: auto; border-radius: 8px;"
-           autoplay loop muted playsinline>
-    </video>
+<div class="pub">
+  <div class="pub-thumb">
+    <video src="{{ '/assets/mammoth.mp4' | relative_url }}"
+           autoplay loop muted playsinline></video>
   </div>
-  <div style="flex: 1; padding: 10px;">
-    <p style="font-size: 13px; line-height: 1.4; margin: 0;">
-      Training-free, Perceptually Consistent Low-Resolution Previews with High-Resolution Image for Efficient Workflows of Diffusion Models
-<!--       [<a href="https://openaccess.thecvf.com/content/ICCV2023/html/Lee_Efficient_Unified_Demosaicing_for_Bayer_and_Non-Bayer_Patterned_Image_Sensors_ICCV_2023_paper.html">paper</a>]  -->
-      <!-- <span style="color: #1E90FF;">[<a href="https://arxiv.org/abs/2507.08422" style="color: #1E90FF;">arXiv</a>]</span> -->
-      <span style="color: #1E90FF;">[<a href="http://arxiv.org/abs/2604.09227" style="color: #1E90FF;">arXiv</a>]</span>
-      <span style="color: #1E90FF;">[<a href="https://ignoww.github.io/Preview_project"style="color: #1E90FF;">project</a>]</span>
-      
-      <!-- <span style="color: #1E90FF;">[<a href="https://github.com/ignoww/RALU" style="color: #1E90FF;">code</a>]</span> -->
+  <div class="pub-body">
+    <p class="pub-title">
+      Training-free, Perceptually Consistent Low-Resolution Previews with
+      High-Resolution Image for Efficient Workflows of Diffusion Models
     </p>
-    <p style="font-size: 13px; line-height: 1.4; margin: 0; font-style: italic;">
-      <b style="color: blue;">CVPR 2026</b>
+    <p class="pub-venue">CVPR 2026</p>
+    <p class="pub-authors">
+      <span class="me">Wongi Jeong*</span>, Hoigi Seo*, Se Young Chun
     </p>
-    <p style="font-size: 13px; line-height: 1.4; margin: 0;">
-      <b>Wongi Jeong*</b>, Hoigi Seo*, Se Young Chun (*co-first)
+    <p class="pub-links">
+      <a href="http://arxiv.org/abs/2604.09227">arXiv</a>
+      <a href="https://ignoww.github.io/Preview_project">project</a>
     </p>
   </div>
 </div>
 
-<div style="font-size: 23px;">
-  <b>2025</b>
-</div>
+<div class="pub-year">2025</div>
 
-<div style="display: flex; align-items: center; margin-bottom: 20px;">
-  <div style="flex: 0 0 25%; padding: 10px;">
-    <img src="assets/Comel.png" class="shadow" alt="ICCV25 Thumbnail" style="width: 100%; height: auto; border-radius: 8px;">
+<div class="pub">
+  <div class="pub-thumb">
+    <img src="{{ '/assets/Comel.png' | relative_url }}" alt="CoMEL" loading="lazy">
   </div>
-  <div style="flex: 1; padding: 10px;">
-    <p style="font-size: 13px; line-height: 1.4; margin: 0;">
-      Continual Multiple Instance Learning with Enhanced Localization for Histopathological Whole Slide Image Analysis
-<!--       [<a href="https://openaccess.thecvf.com/content/ICCV2023/html/Lee_Efficient_Unified_Demosaicing_for_Bayer_and_Non-Bayer_Patterned_Image_Sensors_ICCV_2023_paper.html">paper</a>]  -->
-      <span style="color: #1E90FF;">[<a href="https://arxiv.org/abs/2507.02395" style="color: #1E90FF;">arXiv</a>]</span>
-<!--       [<a href="https://arxiv.org/abs/2507.02395">arXiv</a>]  -->
-<!--       [<a href="https://ignoww.github.io/KLAP_project">project</a>]  -->
-<!--       [<a href="https://github.com/ignoww/KLAP">code</a>] -->
-      <span style="color: #1E90FF;">[<a href="https://hyun1a.github.io/comel.io/" style="color: #1E90FF;">project</a>]</span>
-      <span style="color: #1E90FF;">[<a href="https://github.com/Hyun1A/CoMEL" style="color: #1E90FF;">code</a>]</span>
+  <div class="pub-body">
+    <p class="pub-title">
+      Continual Multiple Instance Learning with Enhanced Localization for
+      Histopathological Whole Slide Image Analysis
     </p>
-    <p style="font-size: 13px; line-height: 1.4; margin: 0; font-style: italic;">
-      <b style="color: blue;">ICCV 2025</b> 
+    <p class="pub-venue">ICCV 2025</p>
+    <p class="pub-authors">
+      Byung Hyun Lee, <span class="me">Wongi Jeong</span>, Woojae Han,
+      Kyoungbun Lee, Se Young Chun
     </p>
-    <p style="font-size: 13px; line-height: 1.4; margin: 0;">
-      Byung Hyun Lee, <b>Wongi Jeong</b>, Woojae Han, Kyoungbun Lee, Se Young Chun
+    <p class="pub-links">
+      <a href="https://arxiv.org/abs/2507.02395">arXiv</a>
+      <a href="https://hyun1a.github.io/comel.io/">project</a>
+      <a href="https://github.com/Hyun1A/CoMEL">code</a>
     </p>
   </div>
 </div>
 
-<div style="display: flex; align-items: center; margin-bottom: 20px;">
-  <div style="flex: 0 0 25%; padding: 10px;">
-    <img src="assets/Skrr.png" class="shadow" alt="ICML25 Thumbnail" style="width: 100%; height: auto; border-radius: 8px;">
+<div class="pub">
+  <div class="pub-thumb">
+    <img src="{{ '/assets/Skrr.png' | relative_url }}" alt="Skrr" loading="lazy">
   </div>
-  <div style="flex: 1; padding: 10px;">
-    <p style="font-size: 13px; line-height: 1.4; margin: 0;">
-      Skrr: Skip and Re-use Text Encoder Layers for Memory Efficient Text-to-Image Generation
-<!--       [<a href="https://openaccess.thecvf.com/content/ICCV2023/html/Lee_Efficient_Unified_Demosaicing_for_Bayer_and_Non-Bayer_Patterned_Image_Sensors_ICCV_2023_paper.html">paper</a>]  -->
-      <span style="color: #1E90FF;">[<a href="https://arxiv.org/abs/2502.08690" style="color: #1E90FF;">arXiv</a>]</span>
-      <span style="color: #1E90FF;">[<a href="https://ignoww.github.io/Skrr_project/" style="color: #1E90FF;">project</a>]</span>
-<!--       [<a href="https://arxiv.org/abs/2502.08690">arXiv</a>]  -->
-<!--       [<a href="https://ignoww.github.io/KLAP_project">project</a>]  -->
-<!--       [<a href="https://github.com/ignoww/KLAP">code</a>] -->
+  <div class="pub-body">
+    <p class="pub-title">
+      Skrr: Skip and Re-use Text Encoder Layers for Memory Efficient
+      Text-to-Image Generation
     </p>
-    <p style="font-size: 13px; line-height: 1.4; margin: 0; font-style: italic;">
-      <b style="color: blue;">ICML 2025</b> 
+    <p class="pub-venue">ICML 2025</p>
+    <p class="pub-authors">
+      Hoigi Seo*, <span class="me">Wongi Jeong*</span>, Jae-sun Seo, Se Young Chun
     </p>
-    <p style="font-size: 13px; line-height: 1.4; margin: 0;">
-      Hoigi Seo*, <b>Wongi Jeong*</b>, Jae-sun Seo, Se Young Chun (*co-first)
+    <p class="pub-links">
+      <a href="https://arxiv.org/abs/2502.08690">arXiv</a>
+      <a href="https://ignoww.github.io/Skrr_project/">project</a>
     </p>
   </div>
 </div>
 
-<div style="display: flex; align-items: center; margin-bottom: 20px;">
-  <div style="flex: 0 0 25%; padding: 10px;">
-    <img src="assets/ZOODiP.png" class="shadow" alt="CVPR25 Thumbnail" style="width: 100%; height: auto; border-radius: 8px;">
+<div class="pub">
+  <div class="pub-thumb">
+    <img src="{{ '/assets/ZOODiP.png' | relative_url }}" alt="ZOODiP" loading="lazy">
   </div>
-  <div style="flex: 1; padding: 10px;">
-    <p style="font-size: 13px; line-height: 1.4; margin: 0;">
+  <div class="pub-body">
+    <p class="pub-title">
       Efficient Personalization of Quantized Diffusion Model without Backpropagation
-      <span style="color: #1E90FF;">[<a href="https://openaccess.thecvf.com/content/CVPR2025/html/Seo_Efficient_Personalization_of_Quantized_Diffusion_Model_without_Backpropagation_CVPR_2025_paper.html" style="color: #1E90FF;">paper</a>]</span>
-      <span style="color: #1E90FF;">[<a href="https://arxiv.org/abs/2503.14868" style="color: #1E90FF;">arXiv</a>]</span>
-      <span style="color: #1E90FF;">[<a href="https://ignoww.github.io/ZOODiP_project" style="color: #1E90FF;">project</a>]</span>
-      <span style="color: #1E90FF;">[<a href="https://github.com/ignoww/ZOODiP" style="color: #1E90FF;">code</a>]</span>
     </p>
-    <p style="font-size: 13px; line-height: 1.4; margin: 0; font-style: italic;">
-      <b style="color: blue;">CVPR 2025 / CVPRW (EDGE) 2025</b>
+    <p class="pub-venue">CVPR 2025 / CVPRW (EDGE) 2025</p>
+    <p class="pub-authors">
+      Hoigi Seo*, <span class="me">Wongi Jeong*</span>, Kyungryeol Lee, Se Young Chun
     </p>
-    <p style="font-size: 13px; line-height: 1.4; margin: 0;">
-      Hoigi Seo*, <b>Wongi Jeong*</b>, Kyungryeol Lee, Se Young Chun (*co-first)
+    <p class="pub-links">
+      <a href="https://openaccess.thecvf.com/content/CVPR2025/html/Seo_Efficient_Personalization_of_Quantized_Diffusion_Model_without_Backpropagation_CVPR_2025_paper.html">paper</a>
+      <a href="https://arxiv.org/abs/2503.14868">arXiv</a>
+      <a href="https://ignoww.github.io/ZOODiP_project">project</a>
+      <a href="https://github.com/ignoww/ZOODiP">code</a>
     </p>
   </div>
 </div>
 
-<div style="display: flex; align-items: center; margin-bottom: 20px;">
-  <div style="flex: 0 0 25%; padding: 10px;">
-    <img src="assets/ISMRM25.png" class="shadow" alt="ISMRM25 Thumbnail" style="width: 100%; height: auto; border-radius: 8px;">
+<div class="pub">
+  <div class="pub-thumb">
+    <img src="{{ '/assets/ISMRM25.png' | relative_url }}" alt="ISMRM 2025" loading="lazy">
   </div>
-  <div style="flex: 1; padding: 10px;">
-    <p style="font-size: 13px; line-height: 1.4; margin: 0;">
+  <div class="pub-body">
+    <p class="pub-title">
       Harmonization for a black-box deep learning model
     </p>
-    <p style="font-size: 13px; line-height: 1.4; margin: 0; font-style: italic;">
-      <b style="color: blue;">ISMRM 2025 (Oral, Summa cum laude)</b>
+    <p class="pub-venue">
+      ISMRM 2025 <span class="award">(Oral, Summa cum laude)</span>
     </p>
-    <p style="font-size: 13px; line-height: 1.4; margin: 0;">
-      Minjun Kim, Hwihun Jeong, Hoigi Seo, <b>Wongi Jeong</b>, Juhyung Park, Se Young Chun, Jongho Lee
+    <p class="pub-authors">
+      Minjun Kim, Hwihun Jeong, Hoigi Seo, <span class="me">Wongi Jeong</span>,
+      Juhyung Park, Se Young Chun, Jongho Lee
     </p>
   </div>
 </div>
 
-<div style="font-size: 23px;">
-  <b>2023</b>
-</div>
+<div class="pub-year">2023</div>
 
-<div style="display: flex; align-items: center; margin-bottom: 20px;">
-  <div style="flex: 0 0 25%; padding: 10px;">
-    <img src="assets/KLAP.png" class="shadow" alt="ICCV23 Thumbnail" style="width: 100%; height: auto; border-radius: 8px;">
+<div class="pub">
+  <div class="pub-thumb">
+    <img src="{{ '/assets/KLAP.png' | relative_url }}" alt="KLAP" loading="lazy">
   </div>
-  <div style="flex: 1; padding: 10px;">
-    <p style="font-size: 13px; line-height: 1.4; margin: 0;">
+  <div class="pub-body">
+    <p class="pub-title">
       Efficient Unified Demosaicing for Bayer and Non-Bayer Patterned Image Sensors
-      <span style="color: #1E90FF;">[<a href="https://openaccess.thecvf.com/content/ICCV2023/html/Lee_Efficient_Unified_Demosaicing_for_Bayer_and_Non-Bayer_Patterned_Image_Sensors_ICCV_2023_paper.html" style="color: #1E90FF;">paper</a>]</span>
-      <span style="color: #1E90FF;">[<a href="https://arxiv.org/abs/2307.10667" style="color: #1E90FF;">arXiv</a>]</span>
-      <span style="color: #1E90FF;">[<a href="https://ignoww.github.io/KLAP_project" style="color: #1E90FF;">project</a>]</span>
-      <span style="color: #1E90FF;">[<a href="https://github.com/ignoww/KLAP" style="color: #1E90FF;">code</a>]</span>
-<!--       [<a href="https://openaccess.thecvf.com/content/ICCV2023/html/Lee_Efficient_Unified_Demosaicing_for_Bayer_and_Non-Bayer_Patterned_Image_Sensors_ICCV_2023_paper.html">paper</a>] 
-      [<a href="https://arxiv.org/abs/2307.10667">arXiv</a>] 
-      [<a href="https://ignoww.github.io/KLAP_project">project</a>] 
-      [<a href="https://github.com/ignoww/KLAP">code</a>] -->
     </p>
-    <p style="font-size: 13px; line-height: 1.4; margin: 0; font-style: italic;">
-      <b style="color: blue;">ICCV 2023</b> 
+    <p class="pub-venue">ICCV 2023</p>
+    <p class="pub-authors">
+      Haechang Lee*, Dongwon Park*, <span class="me">Wongi Jeong*</span>,
+      Kijeong Kim, Hyunwoo Je, Dongil Ryu, Se Young Chun
     </p>
-    <p style="font-size: 13px; line-height: 1.4; margin: 0;">
-      Haechang Lee*, Dongwon Park*, <b>Wongi Jeong*</b>, Kijeong Kim, Hyunwoo Je, Dongil Ryu, Se Young Chun (*co-first)
+    <p class="pub-links">
+      <a href="https://openaccess.thecvf.com/content/ICCV2023/html/Lee_Efficient_Unified_Demosaicing_for_Bayer_and_Non-Bayer_Patterned_Image_Sensors_ICCV_2023_paper.html">paper</a>
+      <a href="https://arxiv.org/abs/2307.10667">arXiv</a>
+      <a href="https://ignoww.github.io/KLAP_project">project</a>
+      <a href="https://github.com/ignoww/KLAP">code</a>
     </p>
   </div>
 </div>
 
-<div style="display: flex; align-items: center; margin-bottom: 20px;">
-  <!-- image -->
-  <div style="flex: 0 0 25%; padding: 10px;">
-    <img src="assets/QFD.png" class="shadow" alt="ICCVW23 Thumbnail" style="width: 100%; height: auto; border-radius: 8px;">
+<div class="pub">
+  <div class="pub-thumb">
+    <img src="{{ '/assets/QFD.png' | relative_url }}" alt="QFD" loading="lazy">
   </div>
-  <!-- text -->
-  <div style="flex: 1; padding: 10px;">
-    <p style="font-size: 13px; line-height: 1.4; margin: 0;">
+  <div class="pub-body">
+    <p class="pub-title">
       Fully Quantized Always-on Face Detector Considering Mobile Image Sensors
-      <span style="color: #1E90FF;">[<a href="https://arxiv.org/abs/2311.01001" style="color: #1E90FF;">arXiv</a>]</span>
-<!--       [<a href="https://arxiv.org/abs/2311.01001">arXiv</a>] -->
     </p>
-    <p style="font-size: 13px; line-height: 1.4; margin: 0; font-style: italic;">
-      <b style="color: blue;">ICCVW 2023 (Oral)</b>
+    <p class="pub-venue">
+      ICCVW 2023 <span class="award">(Oral)</span>
     </p>
-    <p style="font-size: 13px; line-height: 1.4; margin: 0;">
-      Haechang Lee*, <b>Wongi Jeong*</b>, Dongil Ryu*, Hyunwoo Je, Albert No, Kijeong Kim**, Se Young Chun** (*co-first, **co-corresponding)
+    <p class="pub-authors">
+      Haechang Lee*, <span class="me">Wongi Jeong*</span>, Dongil Ryu*,
+      Hyunwoo Je, Albert No, Kijeong Kim**, Se Young Chun**
+    </p>
+    <p class="pub-links">
+      <a href="https://arxiv.org/abs/2311.01001">arXiv</a>
     </p>
   </div>
 </div>
+
+<p class="pub-note">
+  * Equal contribution.&nbsp;&nbsp; ** Co-corresponding author.
+</p>
