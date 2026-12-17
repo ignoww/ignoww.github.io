@@ -6,15 +6,14 @@ author_profile: true
 <style>
 /* ── 테마(Minimal Mistakes)가 root font-size를 16→22px로 키우므로
       wrapper에 px로 기준을 고정하고 내부는 em으로만 잡는다 ───────── */
-@media (max-width: 600px) {
-  .hp .pub {
-    flex-direction: column;
-    align-items: flex-start;   /* 이 줄 추가 */
-    gap: 0.7rem;
-  }
-  .hp .pub-thumb { flex: 0 0 auto; width: 100%; max-width: 340px; }
-  .hp .news li { padding-left: 0; text-indent: 0; }
-  .hp .news .date { display: block; width: auto; }
+.hp {
+  font-size: 15px;
+  line-height: 1.7;
+  --pub-accent: #0b5fff;
+  --pub-award:  #b45309;
+  --pub-ink:    #1a1a1a;
+  --pub-muted:  #6b7280;
+  --pub-rule:   #e5e7eb;
 }
 @media (min-width: 80em) { .hp { font-size: 16px; } }
 
@@ -48,7 +47,7 @@ div.hp > ul li { font-size: 1em; margin-bottom: 0.2em; }
 .hp .pub {
   display: flex;
   gap: 1.2rem;
-  align-items: flex-start;
+  align-items: center;
   margin-bottom: 1.8rem;
 }
 
@@ -128,7 +127,7 @@ div.hp > ul li { font-size: 1em; margin-bottom: 0.2em; }
 }
 
 @media (max-width: 600px) {
-  .hp .pub { flex-direction: column; gap: 0.7rem; }
+  .hp .pub { flex-direction: column; align-items: flex-start; gap: 0.7rem; }
   .hp .pub-thumb { flex: 0 0 auto; width: 100%; max-width: 340px; }
   .hp .news li { padding-left: 0; text-indent: 0; }
   .hp .news .date { display: block; width: auto; }
